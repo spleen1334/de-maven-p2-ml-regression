@@ -5,6 +5,7 @@
 !/.env.example
 __pycache__/
 .DS_Store
+.ipynb_checkpoints/
 /artifacts/
 /Data+Science+in+Python+-+Regression.pdf
 /docs/lectures/lecture.pdf
