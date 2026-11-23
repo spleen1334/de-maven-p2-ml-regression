@@ -14,7 +14,7 @@ decisions. Start with the question, not the tool.
 
 ## The skills behind the work
 
-<!-- figure: skills -->
+![Coding, mathematics, and domain knowledge overlap in data science.](figures/skills.png)
 
 **Code** makes the work repeatable. **Math and statistics** help you judge
 error and uncertainty. **Domain knowledge** tells you whether a charge means
@@ -37,7 +37,7 @@ you can classify an email that has already arrived.
 can group similar customer profiles or find viewing patterns to recommend TV
 shows. A pattern still needs to be checked for usefulness.
 
-<!-- figure: algorithms -->
+![A diagram groups algorithms into supervised and unsupervised learning.](figures/algorithms.png)
 
 | Task | Common approaches |
 | --- | --- |
@@ -55,7 +55,7 @@ or robotics.
 
 ## The workflow: estimating insurance charges
 
-<!-- figure: workflow -->
+![Scope, gather, clean, explore, model, and share; earlier steps can be revisited.](figures/workflow.png)
 
 **Scope → Gather → Clean → Explore → Model → Share.** If exploration reveals
 missing cases or unclear fields, go back before you model.
@@ -73,7 +73,7 @@ practice, not a pricing recommendation or a claim about what causes charges.
 | **Model** | Select or transform inputs such as age and BMI. Fit the model and preprocessing on training data, compare options on validation data, and test the final choice once. |
 | **Share** | Restate the question, explain errors and limits in plain language, and recommend a next step. If deployed, monitor errors as outcomes arrive. |
 
-<!-- figure: cleaning -->
+![An iceberg represents modeling as the visible tip and data cleaning as the larger effort underneath.](figures/cleaning.png)
 
 The model is the visible part; cleaning is much of the work underneath.
 How much time it takes depends on the project and the source data.

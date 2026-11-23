@@ -4,7 +4,7 @@ Regression answers questions like **“How much will this diamond sell for?”**
 
 ## From diamonds to predictions
 
-<!-- figure: diamond-fit -->
+![A fitted line slopes upward through observed diamond prices as carat weight increases.](figures/diamond-fit.png)
 
 Imagine plotting one dot per diamond, with carat weight along the bottom and sale price up the side. A fitted line summarizes the pattern. Find 1.5 carats on the horizontal axis, go up to the line, and read an estimate of roughly $10,000. The dots don’t all sit on the line: heavier diamonds tend to cost more, but weight alone doesn’t determine price. As statistician George Box pointed out, a model can be useful without capturing reality exactly.
 
@@ -17,7 +17,7 @@ Imagine plotting one dot per diamond, with carat weight along the bottom and sal
 
 Depth percentage describes how deep the stone is relative to its width; table percentage describes how wide the flat top facet is relative to the stone. The feature column named `y` is a width measurement, not the price target.
 
-<!-- figure: diamond-training -->
+![Known prices appear in training rows; the new diamond has measurements but no known price.](figures/diamond-training.png)
 
 This is **supervised learning** because the past sales used for training include known prices. To price a new 0.90-carat diamond, we give the fitted model its measurements and grades. The unknown price is what the model supplies, not an input it needs.
 
@@ -43,7 +43,7 @@ A flexible tree can be worth using if it predicts better on new sales. A simpler
 
 ## Four regression approaches
 
-<!-- figure: regression-families -->
+![Examples of linear, regularized, time-series, and tree-based regression.](figures/regression-families.png)
 
 | Approach | When to try it |
 | --- | --- |
@@ -56,7 +56,7 @@ Despite its name, **logistic regression** estimates class probabilities, not dol
 
 ## From question to model
 
-<!-- figure: modeling-workflow -->
+![Four steps in modeling: prepare the data, apply algorithms, evaluate models, and select a model.](figures/modeling-workflow.png)
 
 1. **Scope:** Define the target, what the model should do and how you’ll judge success.
 2. **Gather:** Collect known sale prices and features that will be available before a new sale.

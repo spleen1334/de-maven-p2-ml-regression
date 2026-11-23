@@ -1,4 +1,4 @@
-"""Build local HTML lecture notes with images from the proprietary slide deck."""
+"""Render local Markdown figures from the slide deck and build HTML copies."""
 
 from html import escape
 import os
@@ -9,10 +9,12 @@ import subprocess
 from urllib.parse import quote, unquote, urlsplit
 
 from markdown_it import MarkdownIt
+from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[1]
 LECTURES = ROOT / "docs" / "lectures"
+FIGURES = LECTURES / "figures"
 OUTPUT = ROOT / "artifacts" / "illustrated-lectures"
 LESSONS = {
     "02-intro-to-data-science": "02 · Intro to Data Science",
@@ -21,17 +23,22 @@ LESSONS = {
 # Each source has a page number and bounds (left, top, right, bottom) in PDF points.
 # Keep the relevant material, not the slide titles, navigation, or footers.
 ILLUSTRATIONS = {
-    "skills": (19, (188, 168, 569, 518), "Overlap between coding, mathematics, and domain expertise"),
-    "algorithms": (21, (198, 176, 656, 506), "Tree of supervised and unsupervised algorithms"),
-    "workflow": (22, (190, 227, 922, 509), "Six workflow stages with arrows that loop backward"),
-    "cleaning": (25, (538, 355, 920, 511), "Iceberg comparing visible modeling with the larger cleaning effort"),
-    "diamond-fit": (33, (200, 251, 931, 507), "Diamond prices against carat weight with a fitted line and a 1.5-carat estimate"),
-    "diamond-features": (35, (196, 199, 924, 421), "Diamond table annotated to distinguish feature columns from price"),
-    "diamond-training": (36, (192, 201, 934, 428), "Priced training rows above a new diamond row with an unknown price"),
-    "regression-families": (38, (191, 171, 936, 420), "Plots for linear, regularized, time-series, and tree-based approaches"),
-    "modeling-workflow": (39, (196, 94, 921, 508), "Model preparation, application, evaluation, and selection workflow"),
+    "skills": (19, (198, 170, 568, 519)),
+    "algorithms": (21, (198, 186, 656, 452)),
+    "workflow": (22, (200, 223, 915, 387)),
+    "cleaning": (25, (536, 356, 788, 510)),
+    "diamond-fit": (33, (204, 252, 582, 508)),
+    "diamond-training": (36, (199, 201, 640, 395)),
+    "regression-families": (38, (191, 171, 923, 420)),
+    "modeling-workflow": (39, (198, 246, 917, 494)),
 }
-FIGURE_MARKER = re.compile(r"^<!-- figure: ([a-z-]+) -->$", re.MULTILINE)
+# The labels and plot overlap other callouts vertically, so cropping alone
+# would either leave fragments or cut away relevant material.
+CALLOUT_MASKS = {
+    "cleaning": ((674, 395, 788, 412), (674, 449, 788, 510)),
+    "diamond-fit": ((568, 252, 582, 296), (498, 404, 582, 457)),
+}
+FIGURE_PATH = re.compile(r"figures/([a-z-]+)\.png")
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 STYLE = """
 body{max-width:54rem;margin:2rem auto;padding:0 1.25rem 2rem;
@@ -52,27 +59,57 @@ def write_html(path, title, body):
     )
 
 
-def render_lesson(text):
-    def insert_figure(match):
-        name = match.group(1)
-        _, _, label = ILLUSTRATIONS[name]
-        return f"![{label}](figures/{name}.png)"
-
-    tokens = MARKDOWN.parse(FIGURE_MARKER.sub(insert_figure, text))
+def inline_tokens(tokens):
     for token in tokens:
-        for child in token.children or ():
-            if child.type != "link_open":
-                continue
-            url = urlsplit(child.attrGet("href"))
-            if url.scheme or url.netloc or not url.path:
-                continue
-            target = (LECTURES / unquote(url.path)).resolve()
-            if target.parent == LECTURES and target.stem in LESSONS:
-                href = f"{target.stem}.html"
-            else:
-                href = quote(os.path.relpath(target, OUTPUT))
-            child.attrSet("href", url._replace(path=href).geturl())
+        yield from token.children or ()
+
+
+def render_lesson(tokens):
+    for token in inline_tokens(tokens):
+        if token.type == "image":
+            attr = "src"
+        elif token.type == "link_open":
+            attr = "href"
+        else:
+            continue
+        url = urlsplit(token.attrGet(attr))
+        if url.scheme or url.netloc or not url.path:
+            continue
+        target = (LECTURES / unquote(url.path)).resolve()
+        if attr == "href" and target.parent == LECTURES and target.stem in LESSONS:
+            path = f"{target.stem}.html"
+        else:
+            path = quote(os.path.relpath(target, OUTPUT))
+        token.attrSet(attr, url._replace(path=path).geturl())
     return MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
+
+
+def render_figure(pdf, directory, name):
+    page, bounds = ILLUSTRATIONS[name]
+    dpi = 120
+
+    def pixels(rectangle):
+        return tuple(round(point * dpi / 72) for point in rectangle)
+
+    left, top, right, bottom = pixels(bounds)
+    subprocess.run(
+        ["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi),
+         "-x", str(left), "-y", str(top), "-W", str(right - left),
+         "-H", str(bottom - top), "-singlefile", "-png", str(pdf),
+         str(directory / name)],
+        check=True,
+    )
+    image_path = directory / f"{name}.png"
+    if not image_path.is_file():
+        raise SystemExit(f"Illustration {name} was not rendered.")
+    if name in CALLOUT_MASKS:
+        with Image.open(image_path) as original:
+            image = original.convert("RGB")
+        draw = ImageDraw.Draw(image)
+        for rectangle in CALLOUT_MASKS[name]:
+            x1, y1, x2, y2 = pixels(rectangle)
+            draw.rectangle((x1 - left, y1 - top, x2 - left, y2 - top), fill="white")
+        image.save(image_path, dpi=(dpi, dpi))
 
 
 def main():
@@ -86,27 +123,32 @@ def main():
     figure_names = set()
     for slug in LESSONS:
         text = (LECTURES / f"{slug}.md").read_text(encoding="utf-8")
-        names = FIGURE_MARKER.findall(text)
-        if not names or len(set(names)) != len(names) or set(names) - ILLUSTRATIONS.keys():
-            raise SystemExit(f"Missing, duplicate, or unknown figure marker in {slug}.md.")
+        tokens = MARKDOWN.parse(text)
+        names = set()
+        for token in inline_tokens(tokens):
+            if token.type != "image":
+                continue
+            src = token.attrGet("src")
+            if not src.startswith("figures/"):
+                continue
+            match = FIGURE_PATH.fullmatch(src)
+            if not match or match[1] not in ILLUSTRATIONS:
+                raise SystemExit(f"Unknown figure {src} in {slug}.md.")
+            if match[1] in names:
+                raise SystemExit(f"Duplicate figure {src} in {slug}.md.")
+            names.add(match[1])
+        if not names:
+            raise SystemExit(f"No Markdown figures found in {slug}.md.")
         figure_names.update(names)
-        notes[slug] = text
+        notes[slug] = tokens
+    missing = ILLUSTRATIONS.keys() - figure_names
+    if missing:
+        raise SystemExit(f"Missing Markdown figures: {', '.join(sorted(missing))}.")
 
-    figures = OUTPUT / "figures"
-    figures.mkdir(parents=True, exist_ok=True)
-    dpi = 120
+    FIGURES.mkdir(parents=True, exist_ok=True)
     for name in sorted(figure_names):
-        page, bounds, _ = ILLUSTRATIONS[name]
-        left, top, right, bottom = (round(point * dpi / 72) for point in bounds)
-        subprocess.run(
-            ["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi),
-             "-x", str(left), "-y", str(top), "-W", str(right - left),
-             "-H", str(bottom - top), "-singlefile", "-png", str(pdf),
-             str(figures / name)],
-            check=True,
-        )
-        if not (figures / f"{name}.png").is_file():
-            raise SystemExit(f"Illustration {name} was not rendered.")
+        render_figure(pdf, FIGURES, name)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     entries = []
     for slug, title in LESSONS.items():
         write_html(OUTPUT / f"{slug}.html", title,

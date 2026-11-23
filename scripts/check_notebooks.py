@@ -14,7 +14,17 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_NOTEBOOKS = 31
 MARKDOWN = MarkdownIt("commonmark", {"html": True})
 HTML_TARGET = re.compile(r"""<(img|a)\b[^>]*?\s(src|href)\s*=\s*(["'])(.*?)\3""",
-                         re.IGNORECASE | re.DOTALL)
+                          re.IGNORECASE | re.DOTALL)
+GENERATED_FIGURES = {
+    Path("docs/lectures/02-intro-to-data-science.md"): {
+        "figures/skills.png", "figures/algorithms.png",
+        "figures/workflow.png", "figures/cleaning.png",
+    },
+    Path("docs/lectures/03-regression-101.md"): {
+        "figures/diamond-fit.png", "figures/diamond-training.png",
+        "figures/regression-families.png", "figures/modeling-workflow.png",
+    },
+}
 
 
 def local_path(target):
@@ -65,18 +75,24 @@ def csv_targets(source):
                 yield arg.value
 
 
-def markdown_targets(source, images_only=False):
+def markdown_references(source):
     for block in MARKDOWN.parse(source):
         for token in [block, *(block.children or [])]:
             if token.type == "image":
-                yield token.attrGet("src")
-            elif token.type == "link_open" and not images_only:
-                yield token.attrGet("href")
+                yield token.attrGet("src"), True
+            elif token.type == "link_open":
+                yield token.attrGet("href"), False
             elif token.type in {"html_block", "html_inline"}:
                 for tag, attribute, _, target in HTML_TARGET.findall(token.content):
                     pair = tag.lower(), attribute.lower()
-                    if pair == ("img", "src") or (not images_only and pair == ("a", "href")):
-                        yield target
+                    if pair in {("img", "src"), ("a", "href")}:
+                        yield target, pair == ("img", "src")
+
+
+def markdown_targets(source, images_only=False):
+    for target, is_image in markdown_references(source):
+        if is_image or not images_only:
+            yield target
 
 
 def active_files(root, pattern):
@@ -92,15 +108,21 @@ def main():
     if len(notebooks) != EXPECTED_NOTEBOOKS:
         errors.append(f"expected {EXPECTED_NOTEBOOKS} active notebooks, found {len(notebooks)}")
 
-    def check_targets(path, targets, location, kind):
+    def check_targets(path, references, location, kind):
         try:
-            for target in targets:
+            for target, is_image in references:
                 # CSV literals are filesystem paths, not Markdown URLs.
                 local = Path(target) if kind == "CSV" else local_path(target)
                 if local is None:
                     continue
                 counts[kind] += 1
-                problem = check_path(path.parent, local, file_only=kind != "documentation")
+                if (kind == "documentation" and is_image
+                        and target in GENERATED_FIGURES.get(location, ())
+                        and not any(entry.name.casefold() == "figures"
+                                    for entry in path.parent.iterdir())):
+                    continue
+                problem = check_path(path.parent, local,
+                                     file_only=is_image or kind == "CSV")
                 if problem:
                     errors.append(f"{location}: {kind} target {target!r}: {problem}")
         except (SyntaxError, ValueError, OSError) as exc:
@@ -117,14 +139,16 @@ def main():
         for index, cell in enumerate(notebook["cells"], 1):
             source = "".join(cell["source"])
             if cell["cell_type"] == "code":
-                check_targets(path, csv_targets(source), f"{relative}: cell {index}", "CSV")
+                check_targets(path, ((target, False) for target in csv_targets(source)),
+                              f"{relative}: cell {index}", "CSV")
             elif cell["cell_type"] == "markdown":
-                check_targets(path, markdown_targets(source, images_only=True),
+                check_targets(path, ((target, True) for target in
+                                     markdown_targets(source, images_only=True)),
                               f"{relative}: cell {index}", "notebook image")
 
     for path in [ROOT / "README.md", *active_files(ROOT / "docs", "*.md")]:
         if path.is_file():
-            check_targets(path, markdown_targets(path.read_text(encoding="utf-8")),
+            check_targets(path, markdown_references(path.read_text(encoding="utf-8")),
                           path.relative_to(ROOT), "documentation")
     for error in errors:
         print(f"ERROR: {error}")
