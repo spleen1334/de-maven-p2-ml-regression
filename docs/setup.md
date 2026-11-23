@@ -21,7 +21,5 @@ The dependency versions preserve legacy lesson APIs, such as
 scikit-learn’s `mean_squared_error(..., squared=False)`. Keep the course
 environment separate from other projects.
 
-Exercises can contain deliberately incomplete cells. The original time-series
-demo also contains a saved `KeyError` in the weather split example; consult
-the [time-series solution](../notebooks/exercises/solutions/10_time_series_solutions.ipynb)
-for a separate worked example.
+Exercises can contain deliberately incomplete cells. For demos, restart the
+kernel and run all cells from the top to recreate the saved results.
