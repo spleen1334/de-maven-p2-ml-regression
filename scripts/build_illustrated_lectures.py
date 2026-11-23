@@ -15,24 +15,23 @@ ROOT = Path(__file__).resolve().parents[1]
 LECTURES = ROOT / "docs" / "lectures"
 OUTPUT = ROOT / "artifacts" / "illustrated-lectures"
 LESSONS = {
-    "02-intro-to-data-science": ("02 · Intro to Data Science", range(16, 31)),
-    "03-regression-101": ("03 · Regression 101", range(31, 41)),
+    "02-intro-to-data-science": "02 · Intro to Data Science",
+    "03-regression-101": "03 · Regression 101",
 }
-# Illustration bounds (left, top, right, bottom) in PDF points at 72 dpi.
+# Each source has a page number and bounds (left, top, right, bottom) in PDF points.
 # Keep the relevant material, not the slide titles, navigation, or footers.
 ILLUSTRATIONS = {
-    19: ((188, 168, 569, 518), "Overlap between coding, mathematics, and domain expertise"),
-    21: ((198, 176, 656, 506), "Tree of supervised and unsupervised algorithms"),
-    22: ((190, 227, 922, 509), "Six workflow stages with arrows that loop backward"),
-    25: ((538, 355, 920, 511), "Iceberg comparing visible modeling with the larger cleaning effort"),
-    29: ((191, 92, 924, 365), "Preparation and EDA precede regression and sharing"),
-    33: ((200, 251, 931, 507), "Diamond prices against carat weight with a fitted line and a 1.5-carat estimate"),
-    35: ((196, 199, 924, 421), "Diamond table annotated to distinguish feature columns from price"),
-    36: ((192, 201, 934, 428), "Priced training rows above a new diamond row with an unknown price"),
-    38: ((191, 171, 936, 420), "Plots for linear, regularized, time-series, and tree-based approaches"),
-    39: ((196, 94, 921, 508), "Model preparation, application, evaluation, and selection workflow"),
+    "skills": (19, (188, 168, 569, 518), "Overlap between coding, mathematics, and domain expertise"),
+    "algorithms": (21, (198, 176, 656, 506), "Tree of supervised and unsupervised algorithms"),
+    "workflow": (22, (190, 227, 922, 509), "Six workflow stages with arrows that loop backward"),
+    "cleaning": (25, (538, 355, 920, 511), "Iceberg comparing visible modeling with the larger cleaning effort"),
+    "diamond-fit": (33, (200, 251, 931, 507), "Diamond prices against carat weight with a fitted line and a 1.5-carat estimate"),
+    "diamond-features": (35, (196, 199, 924, 421), "Diamond table annotated to distinguish feature columns from price"),
+    "diamond-training": (36, (192, 201, 934, 428), "Priced training rows above a new diamond row with an unknown price"),
+    "regression-families": (38, (191, 171, 936, 420), "Plots for linear, regularized, time-series, and tree-based approaches"),
+    "modeling-workflow": (39, (196, 94, 921, 508), "Model preparation, application, evaluation, and selection workflow"),
 }
-PAGE_HEADING = re.compile(r"^(#{2,3}) PDF page (\d+) · (.+)$", re.MULTILINE)
+FIGURE_MARKER = re.compile(r"^<!-- figure: ([a-z-]+) -->$", re.MULTILINE)
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 STYLE = """
 body{max-width:54rem;margin:2rem auto;padding:0 1.25rem 2rem;
@@ -54,14 +53,12 @@ def write_html(path, title, body):
 
 
 def render_lesson(text):
-    def insert_slide(match):
-        page = int(match.group(2))
-        if page not in ILLUSTRATIONS:
-            return match[0]
-        _, label = ILLUSTRATIONS[page]
-        return f"{match[0]}\n\n![{label}](figures/page-{page}.png)"
+    def insert_figure(match):
+        name = match.group(1)
+        _, _, label = ILLUSTRATIONS[name]
+        return f"![{label}](figures/{name}.png)"
 
-    tokens = MARKDOWN.parse(PAGE_HEADING.sub(insert_slide, text))
+    tokens = MARKDOWN.parse(FIGURE_MARKER.sub(insert_figure, text))
     for token in tokens:
         for child in token.children or ():
             if child.type != "link_open":
@@ -86,28 +83,32 @@ def main():
         raise SystemExit("Install Poppler (pdftoppm) to render the local slides.")
 
     notes = {}
-    for slug, (_, pages) in LESSONS.items():
+    figure_names = set()
+    for slug in LESSONS:
         text = (LECTURES / f"{slug}.md").read_text(encoding="utf-8")
-        if [int(match.group(2)) for match in PAGE_HEADING.finditer(text)] != list(pages):
-            raise SystemExit(f"Unexpected page headings in {slug}.md; no slides rendered.")
+        names = FIGURE_MARKER.findall(text)
+        if not names or len(set(names)) != len(names) or set(names) - ILLUSTRATIONS.keys():
+            raise SystemExit(f"Missing, duplicate, or unknown figure marker in {slug}.md.")
+        figure_names.update(names)
         notes[slug] = text
 
     figures = OUTPUT / "figures"
     figures.mkdir(parents=True, exist_ok=True)
     dpi = 120
-    for page, (bounds, _) in ILLUSTRATIONS.items():
+    for name in sorted(figure_names):
+        page, bounds, _ = ILLUSTRATIONS[name]
         left, top, right, bottom = (round(point * dpi / 72) for point in bounds)
         subprocess.run(
             ["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi),
              "-x", str(left), "-y", str(top), "-W", str(right - left),
              "-H", str(bottom - top), "-singlefile", "-png", str(pdf),
-             str(figures / f"page-{page}")],
+             str(figures / name)],
             check=True,
         )
-        if not (figures / f"page-{page}.png").is_file():
-            raise SystemExit(f"Illustration on PDF page {page} was not rendered.")
+        if not (figures / f"{name}.png").is_file():
+            raise SystemExit(f"Illustration {name} was not rendered.")
     entries = []
-    for slug, (title, _) in LESSONS.items():
+    for slug, title in LESSONS.items():
         write_html(OUTPUT / f"{slug}.html", title,
                    '<nav><a href="index.html">All lectures</a></nav>\n'
                    + render_lesson(notes[slug]))
@@ -116,7 +117,7 @@ def main():
                "<h1>Illustrated regression foundations</h1>"
                "<p>Local study copies. The images are from the proprietary course PDF.</p>"
                f"<ul>{''.join(entries)}</ul>")
-    print(f"Rendered {len(ILLUSTRATIONS)} illustrations. Open {OUTPUT.relative_to(ROOT) / 'index.html'}.")
+    print(f"Rendered {len(figure_names)} illustrations. Open {OUTPUT.relative_to(ROOT) / 'index.html'}.")
 
 
 if __name__ == "__main__":
