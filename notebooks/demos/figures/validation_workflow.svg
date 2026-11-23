@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" role="img" aria-labelledby="title desc">
+  <title id="title">A validation workflow with a reserved test set</title>
+  <desc id="desc">Split the entire dataset into an 80 percent development pool and a 20 percent untouched test set. Within development, choose either a holdout split of approximately 60 percent training and 20 percent validation, both shares of the total data, or five-fold cross-validation. Use the chosen validation route to freeze the model recipe, refit it on the full development pool, and score once on the reserved test set.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38556b"/></marker>
+    <style>
+      text { font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif; fill: #173246; }
+      .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #397079; }
+      .title { font-size: 35px; font-weight: 700; letter-spacing: -.6px; }
+      .subtitle { font-size: 18px; fill: #516b78; }
+      .section { font-size: 21px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .body { font-size: 16px; fill: #426071; }
+      .small { font-size: 14px; fill: #516b78; }
+      .white { fill: #fff; }
+      .line { fill: none; stroke: #38556b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <!-- An opaque background makes the figure readable in both light and dark notebook themes. -->
+  <rect width="1400" height="920" rx="18" fill="#f7f8f3"/>
+  <text x="60" y="62" class="eyebrow">MODEL EVALUATION / THE OUTER SPLIT</text>
+  <text x="60" y="110" class="title">Validate inside. Test once, at the end.</text>
+  <text x="60" y="143" class="subtitle">Keep the final test set out of every model-selection decision.</text>
+
+  <!-- Full data and the outer split. -->
+  <rect x="60" y="180" width="1280" height="94" rx="14" fill="#e4ece9" stroke="#cbdad5"/>
+  <text x="85" y="218" class="label">Entire dataset</text>
+  <text x="85" y="246" class="body">One outer split</text>
+  <rect x="402" y="202" width="696" height="50" rx="8" fill="#236b70"/>
+  <text x="420" y="233" class="label white">80%  Development pool</text>
+  <rect x="1108" y="202" width="208" height="50" rx="8" fill="#dce6ed" stroke="#aabfcb"/>
+  <text x="1126" y="233" class="label">20%  Test</text>
+  <path d="M750 274 V309" class="line"/>
+  <path d="M1212 274 V309" class="line"/>
+
+  <!-- Development area holds two mutually exclusive validation routes. -->
+  <rect x="60" y="320" width="930" height="330" rx="16" fill="#edf5f2" stroke="#acd0c4" stroke-width="2"/>
+  <text x="85" y="357" class="section">Inside the development pool</text>
+  <text x="85" y="382" class="small">Choose one route to compare and select your model recipe.</text>
+  <rect x="85" y="404" width="405" height="215" rx="12" fill="#fff" stroke="#c8ddd6"/>
+  <text x="108" y="438" class="eyebrow">ROUTE A</text>
+  <text x="108" y="468" class="label">Holdout validation</text>
+  <rect x="108" y="490" width="250" height="48" rx="6" fill="#236b70"/>
+  <rect x="363" y="490" width="103" height="48" rx="6" fill="#80b9a7"/>
+  <text x="122" y="520" class="label white">~60% train</text>
+  <text x="372" y="519" class="small" style="font-weight:700;fill:#173f3b">~20% val</text>
+  <text x="108" y="564" class="body">Train on one part; validate on the other.</text>
+  <text x="108" y="591" class="small">Percentages are shares of the entire dataset.</text>
+  <rect x="515" y="404" width="450" height="215" rx="12" fill="#fff" stroke="#c8ddd6"/>
+  <text x="538" y="438" class="eyebrow">ROUTE B</text>
+  <text x="538" y="468" class="label">5-fold cross-validation</text>
+  <g fill="#236b70"><rect x="538" y="490" width="73" height="48" rx="5"/><rect x="616" y="490" width="73" height="48" rx="5"/><rect x="694" y="490" width="73" height="48" rx="5"/><rect x="772" y="490" width="73" height="48" rx="5"/></g>
+  <rect x="850" y="490" width="73" height="48" rx="5" fill="#80b9a7"/>
+  <text x="538" y="564" class="body">Rotate the validation fold across five runs.</text>
+  <text x="538" y="591" class="small">Each fold takes a turn as validation.</text>
+  <text x="501" y="516" text-anchor="middle" class="small" style="font-weight:700">OR</text>
+
+  <!-- Reserved test remains visually separated until the final score. -->
+  <rect x="1030" y="320" width="310" height="500" rx="16" fill="#f3f6f7" stroke="#90aab9" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="1055" y="357" class="section">Reserved test</text>
+  <text x="1055" y="386" class="body">20% of the entire dataset</text>
+  <path d="M1055 409 H1315" stroke="#c8d6dd" stroke-width="1.5"/>
+  <text x="1055" y="445" class="label">Untouched until scoring</text>
+  <text x="1055" y="473" class="body">No training, validation,</text>
+  <text x="1055" y="497" class="body">or model selection here.</text>
+  <path d="M1185 527 V701" fill="none" stroke="#a3b9c3" stroke-width="2" stroke-dasharray="5 7"/>
+  <rect x="1055" y="724" width="260" height="69" rx="10" fill="#dce6ed"/>
+  <text x="1076" y="753" class="label">Final test set</text>
+  <text x="1076" y="777" class="small">Used once for the final score</text>
+
+  <!-- Both routes converge; full development data is used for refitting. -->
+  <path d="M288 619 V675 H525" fill="none" stroke="#38556b" stroke-width="2.5"/>
+  <path d="M740 619 V675 H525" fill="none" stroke="#38556b" stroke-width="2.5"/>
+  <rect x="375" y="692" width="300" height="93" rx="12" fill="#173f49"/>
+  <text x="396" y="728" class="label white">Freeze model recipe</text>
+  <text x="396" y="755" class="small white">Lock the selected choices</text>
+  <path d="M525 675 V688" class="line"/>
+  <path d="M675 738 H715" class="line"/>
+  <rect x="720" y="692" width="270" height="93" rx="12" fill="#236b70"/>
+  <text x="741" y="728" class="label white">Refit frozen recipe</text>
+  <text x="741" y="755" class="small white">On the full 80% development pool</text>
+  <path d="M855 785 V849 H1055" class="line"/>
+  <path d="M1185 793 V816" class="line"/>
+  <rect x="1060" y="820" width="260" height="58" rx="10" fill="#d98352"/>
+  <text x="1190" y="856" text-anchor="middle" class="label" style="fill:#2c2521">Score once on test</text>
+</svg>
