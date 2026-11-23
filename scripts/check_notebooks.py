@@ -15,16 +15,6 @@ EXPECTED_NOTEBOOKS = 31
 MARKDOWN = MarkdownIt("commonmark", {"html": True})
 HTML_TARGET = re.compile(r"""<(img|a)\b[^>]*?\s(src|href)\s*=\s*(["'])(.*?)\3""",
                           re.IGNORECASE | re.DOTALL)
-GENERATED_FIGURES = {
-    Path("docs/lectures/02-intro-to-data-science.md"): {
-        "figures/skills.png", "figures/algorithms.png",
-        "figures/workflow.png", "figures/cleaning.png",
-    },
-    Path("docs/lectures/03-regression-101.md"): {
-        "figures/diamond-fit.png", "figures/diamond-training.png",
-        "figures/regression-families.png", "figures/modeling-workflow.png",
-    },
-}
 
 
 def local_path(target):
@@ -116,11 +106,6 @@ def main():
                 if local is None:
                     continue
                 counts[kind] += 1
-                if (kind == "documentation" and is_image
-                        and target in GENERATED_FIGURES.get(location, ())
-                        and not any(entry.name.casefold() == "figures"
-                                    for entry in path.parent.iterdir())):
-                    continue
                 problem = check_path(path.parent, local,
                                      file_only=is_image or kind == "CSV")
                 if problem:
