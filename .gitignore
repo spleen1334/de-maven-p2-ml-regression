@@ -1,0 +1,10 @@
+/.venv/
+/.vscode/
+/.env
+/.env.*
+!/.env.example
+__pycache__/
+.DS_Store
+/artifacts/
+/Data+Science+in+Python+-+Regression.pdf
+/docs/lectures/lecture.pdf
