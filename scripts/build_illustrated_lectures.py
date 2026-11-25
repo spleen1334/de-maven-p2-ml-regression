@@ -56,14 +56,21 @@ ILLUSTRATIONS = {
     "early-residual-example": (81, (199, 206, 880, 503)),
     "early-diamond-residuals": (82, (497, 262, 940, 480)),
     "early-regression-plane": (89, (204, 170, 946, 448)),
+    "multiple-diamond-coefficients": (91, (199, 193, 910, 328)),
+    "assumptions-normal-qq": (107, (206, 210, 741, 451)),
     "mid-log-target-residual-spread": (113, (210, 297, 854, 517)),
+    "assumptions-outlier-influence": (114, (226, 205, 878, 418)),
     "validation-split": (133, (197, 218, 920, 506)),
     "model-refit": (137, (197, 250, 913, 500)),
+    "validation-folds": (139, (202, 207, 882, 512)),
+    "feature-polynomial-fit": (149, (201, 254, 895, 502)),
     "mid-interaction-slopes": (152, (205, 248, 908, 514)),
     "mid-categorical-binning": (160, (247, 265, 771, 473)),
     "ridge-coefficient-paths": (179, (613, 222, 914, 447)),
+    "lasso-tuning-paths": (183, (200, 158, 914, 505)),
     "rental-project-penalty-comparison": (191, (50, 152, 925, 486)),
     "late-decomposition-comparison": (210, (186, 213, 924, 516)),
+    "time-series-autocorrelation": (220, (529, 281, 924, 492)),
     "time-series-split": (223, (231, 241, 880, 512)),
     "electricity-project-first-week": (233, (423, 96, 798, 398)),
 }
@@ -72,6 +79,7 @@ ILLUSTRATIONS = {
 CALLOUT_MASKS = {
     "cleaning": ((674, 395, 788, 412), (674, 449, 788, 510)),
     "diamond-fit": ((568, 252, 582, 296), (498, 404, 582, 457)),
+    "assumptions-normal-qq": ((565, 348, 741, 451),),
 }
 FIGURE_PATH = re.compile(r"figures/([a-z-]+)\.png")
 MARKDOWN = MarkdownIt("commonmark").enable("table")
