@@ -13,9 +13,15 @@
 
 ## Keep explanations and practice connected
 
-- Put standalone explanations and slide figures in [`docs/lectures/`](docs/lectures/README.md).
-  Link to the material from the relevant notebook cell rather than duplicating
-  it. Keep prose-only notebook edits out of executable cells and saved outputs.
+- Make active demos and projects the main learning path. Put the explanation and
+  any figure needed to follow an example in a Markdown cell immediately before
+  the relevant code or exercise. Use relative image links to reuse the PNGs in
+  [`docs/lectures/figures/`](docs/lectures/README.md#regenerating-the-figures-optional);
+  do not paste image data into the notebook. Keep assignment blanks and
+  project prompts free of solution details.
+- Reserve separate lectures for optional foundations or deeper explanations.
+  A reader should not need to open a lecture or the original PDF to follow an
+  active notebook. Keep prose-only edits out of code cells and saved outputs.
 - When adding a slide crop, include alt text and attribute the course and PDF
   page. Register the crop with [`scripts/build_illustrated_lectures.py`](scripts/build_illustrated_lectures.py)
   so it can be regenerated. Notes should display without the local course PDF;

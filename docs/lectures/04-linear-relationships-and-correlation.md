@@ -22,6 +22,22 @@ In pandas, calculate Pearson’s correlation for two numeric columns with
 `df["col1"].corr(df["col2"])`. Look at the scatterplot too: a single number
 can hide curves, clusters, or influential points.
 
-*Figures: Maven Analytics, Data Science in Python: Regression, PDF pages 48–49.*
+## Use the same color scale for every pair
+
+A correlation matrix repeats each pair on either side of the diagonal. In
+the diamonds example, `carat` and `price` have a correlation of `0.92`: that’s a
+pair worth looking at in a scatterplot. Skip the `1` on the diagonal: a
+variable is perfectly correlated with itself. Also check features against
+one another: the `0.98` for `carat` and length (`x`) suggests they may provide
+overlapping information.
+
+![Diamonds correlation heatmap using a fixed diverging scale, with positive and negative associations on different sides of zero.](figures/correlation-heatmap.png)
+
+`vmin=-1` and `vmax=1` keep the colors tied to the full correlation range.
+With `cmap="coolwarm"`, values near zero are pale, negatives are blue, and
+positives are red. That way, a weak correlation won’t look strong just
+because it is the largest one in the table.
+
+*Figures: Maven Analytics, Data Science in Python: Regression, PDF pages 48–49 and 52.*
 
 **Try it:** In the [EDA demo](../../notebooks/demos/01_EDA_Demos.ipynb), go to **Read linear relationships** for a simulated scatterplot and an insurance-data heatmap.

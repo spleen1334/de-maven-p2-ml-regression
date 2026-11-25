@@ -20,6 +20,10 @@ LESSONS = {
     "02-intro-to-data-science": "02 · Intro to Data Science",
     "03-regression-101": "03 · Regression 101",
     "04-linear-relationships-and-correlation": "04 · Linear Relationships and Correlation",
+    "04-preparing-for-modeling": "04 · From Target Distribution to Modeling Table",
+    "08-validation-and-test-scoring": "08 · Validation, Refitting and Test Scoring",
+    "11-ridge-coefficient-paths": "11 · Read a Ridge Coefficient Path",
+    "13-forecasting-cutoff": "13 · Split Data at the Forecast Cutoff",
 }
 # Each source has a page number and bounds (left, top, right, bottom) in PDF points.
 # Keep the relevant material, not the slide titles, navigation, or footers.
@@ -32,8 +36,15 @@ ILLUSTRATIONS = {
     "diamond-training": (36, (199, 201, 640, 395)),
     "regression-families": (38, (191, 171, 923, 420)),
     "modeling-workflow": (39, (198, 246, 917, 494)),
+    "target-distribution": (44, (212, 294, 799, 500)),
     "linear-relationships": (48, (190, 195, 930, 450)),
     "correlation-strength": (49, (190, 195, 930, 490)),
+    "correlation-heatmap": (52, (212, 250, 535, 503)),
+    "modeling-table": (58, (215, 232, 896, 450)),
+    "validation-split": (133, (197, 218, 920, 506)),
+    "model-refit": (137, (197, 250, 913, 500)),
+    "ridge-coefficient-paths": (179, (613, 222, 914, 447)),
+    "time-series-split": (223, (231, 241, 880, 512)),
 }
 # The labels and plot overlap other callouts vertically, so cropping alone
 # would either leave fragments or cut away relevant material.
@@ -158,8 +169,8 @@ def main():
                    '<nav><a href="index.html">All lectures</a></nav>\n'
                    + render_lesson(notes[slug]))
         entries.append(f'<li><a href="{slug}.html">{escape(title)}</a></li>')
-    write_html(OUTPUT / "index.html", "Illustrated regression foundations",
-               "<h1>Illustrated regression foundations</h1>"
+    write_html(OUTPUT / "index.html", "Illustrated regression lectures",
+               "<h1>Illustrated regression lectures</h1>"
                "<p>Local study copies. The images are from the proprietary course PDF.</p>"
                f"<ul>{''.join(entries)}</ul>")
     print(f"Rendered {len(figure_names)} illustrations. Open {OUTPUT.relative_to(ROOT) / 'index.html'}.")
