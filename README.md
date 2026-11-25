@@ -14,9 +14,10 @@ linear regression, model evaluation, regularization, and time-series forecasting
 
 ## Learning map
 
-The numbers in this table are **course sections**. Notebook filenames retain
-Maven's original demo and assignment prefixes, which use different sequences.
-For example, Section 4 starts with the demo named `01_EDA_Demos.ipynb`.
+The numbers in this table follow the repo's study sequence. The [video appendix](docs/video-appendix.md)
+follows Udemy's section numbering, which differs after Section 9 because Udemy
+numbers projects as sections. Notebook filenames use their own sequence: for
+example, Section 4 starts with `01_EDA_Demos.ipynb`.
 
 | Course section | Lecture or demo | Practice | Solution |
 | --- | --- | --- | --- |
