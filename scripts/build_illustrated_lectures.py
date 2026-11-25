@@ -1,6 +1,7 @@
-"""Render local Markdown figures from the slide deck and build HTML copies."""
+"""Render notebook and lecture figures from the slide deck and build lecture HTML."""
 
 from html import escape
+import json
 import os
 from pathlib import Path
 import re
@@ -41,10 +42,19 @@ ILLUSTRATIONS = {
     "correlation-strength": (49, (190, 195, 930, 490)),
     "correlation-heatmap": (52, (212, 250, 535, 503)),
     "modeling-table": (58, (215, 232, 896, 450)),
+    "early-least-squares": (67, (207, 220, 591, 508)),
+    "early-r-squared": (75, (175, 210, 925, 427)),
+    "early-regression-plane": (89, (204, 170, 946, 448)),
+    "mid-log-target-residual-spread": (113, (210, 297, 854, 517)),
     "validation-split": (133, (197, 218, 920, 506)),
     "model-refit": (137, (197, 250, 913, 500)),
+    "mid-interaction-slopes": (152, (205, 248, 908, 514)),
+    "mid-categorical-binning": (160, (247, 265, 771, 473)),
     "ridge-coefficient-paths": (179, (613, 222, 914, 447)),
+    "rental-project-penalty-comparison": (191, (50, 152, 925, 486)),
+    "late-decomposition-comparison": (210, (186, 213, 924, 516)),
     "time-series-split": (223, (231, 241, 880, 512)),
+    "electricity-project-first-week": (233, (423, 96, 798, 398)),
 }
 # The labels and plot overlap other callouts vertically, so cropping alone
 # would either leave fragments or cut away relevant material.
@@ -76,6 +86,30 @@ def write_html(path, title, body):
 def inline_tokens(tokens):
     for token in tokens:
         yield from token.children or ()
+
+
+def notebook_figure_names(paths):
+    """Find registered slide crops referenced by active notebook Markdown."""
+    gallery = (LECTURES / "figures").resolve()
+    names = set()
+    for path in paths:
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        for cell in notebook["cells"]:
+            if cell["cell_type"] != "markdown":
+                continue
+            for token in inline_tokens(MARKDOWN.parse("".join(cell["source"]))):
+                if token.type != "image":
+                    continue
+                url = urlsplit(token.attrGet("src"))
+                if url.scheme or url.netloc or not url.path:
+                    continue
+                target = (path.parent / unquote(url.path)).resolve()
+                if target.parent != gallery or target.suffix != ".png":
+                    continue
+                if target.stem not in ILLUSTRATIONS:
+                    raise SystemExit(f"Unknown figure {url.path} in {path.name}.")
+                names.add(target.stem)
+    return names
 
 
 def render_lesson(tokens):
@@ -155,9 +189,13 @@ def main():
             raise SystemExit(f"No Markdown figures found in {slug}.md.")
         figure_names.update(names)
         notes[slug] = tokens
+    notebooks = (path for folder in ("demos", "projects")
+                 for path in sorted((ROOT / "notebooks" / folder).glob("*.ipynb"))
+                 if not path.name.startswith("."))
+    figure_names.update(notebook_figure_names(notebooks))
     missing = ILLUSTRATIONS.keys() - figure_names
     if missing:
-        raise SystemExit(f"Missing Markdown figures: {', '.join(sorted(missing))}.")
+        raise SystemExit(f"No notebook or lecture references: {', '.join(sorted(missing))}.")
 
     FIGURES.mkdir(parents=True, exist_ok=True)
     for name in sorted(figure_names):

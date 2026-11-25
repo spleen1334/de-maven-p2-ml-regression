@@ -6,11 +6,12 @@ linear regression, model evaluation, regularization, and time-series forecasting
 
 ## Start here
 
-1. Start with the [two foundations lectures](docs/lectures/README.md). No notebook or PDF is needed.
-2. Follow the [setup guide](docs/setup.md) to launch JupyterLab for Section 4.
-   Use the [dataset guide](docs/data_guide.md) to find inputs.
-3. Run the demo, attempt the exercise, then compare your reasoning and results
-   with the solution.
+1. Follow the [setup guide](docs/setup.md) to launch JupyterLab.
+2. Open the [Section 4 EDA demo](notebooks/demos/01_EDA_Demos.ipynb). Explanations
+   and figures are inline; the original course PDF is not required.
+3. Run the demo, attempt the exercise, and compare your results with the
+   solution. Use the [dataset guide](docs/data_guide.md) to find inputs and the
+   [lecture notes](docs/lectures/README.md) for optional foundations or review.
 
 ## Learning map
 

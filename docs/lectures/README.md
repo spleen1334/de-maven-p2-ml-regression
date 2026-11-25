@@ -20,7 +20,8 @@ See the [course learning map](../../README.md) for the rest of the sequence.
 
 ## Regenerating the figures (optional)
 
-The original Maven Analytics regression PDF is not needed to read the notes.
+The original Maven Analytics regression PDF is not needed to read the notes or
+view the notebook figures.
 To regenerate the crops, keep your copy at `docs/lectures/lecture.pdf`. From
 the course root, after `make setup` and installing Poppler (`pdftoppm`), run:
 
@@ -28,6 +29,7 @@ the course root, after `make setup` and installing Poppler (`pdftoppm`), run:
 .venv/bin/python scripts/build_illustrated_lectures.py
 ```
 
-This refreshes `docs/lectures/figures/` and builds an optional browser version
+This refreshes the shared notebook and lecture PNGs in `docs/lectures/figures/`
+and builds an optional browser version of the lectures
 at `artifacts/illustrated-lectures/index.html`. The source deck and browser
 output are excluded from Git.
