@@ -11,6 +11,18 @@
   different example, and what is missing; don't imply an official one-to-one
   mapping. Cite the exact PDF pages and notebook section when available.
 
+## Follow the course PDF first
+
+- Use the PDF as the primary teaching source. Follow its slide order, worked
+  examples, and step-by-step lists. Reuse useful slide graphs and diagrams;
+  reproduce or lightly edit the slide text in Markdown rather than rewriting
+  explanations from scratch. Keep it short and understandable without opening
+  the PDF.
+- Don't add explanations or examples beyond the PDF without Oracle's approval.
+  If Oracle is unavailable, keep the edit to the course material. Correct clear
+  errors without carrying them into the notebook. Keep page numbers in brief
+  figure credits and the learning map rather than repeating them in the prose.
+
 ## Keep explanations and practice connected
 
 - Make active demos and projects the main learning path. Put the explanation and

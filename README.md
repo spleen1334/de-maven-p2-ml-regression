@@ -34,6 +34,21 @@ example, Section 4 starts with `01_EDA_Demos.ipynb`.
 | 10 · Regularized regression | [Demo](notebooks/demos/07_regularized_regression_demos.ipynb) | [Exercise](notebooks/exercises/08_regularization_assignments.ipynb) | [Solution](notebooks/exercises/solutions/08_regularization_solutions.ipynb) |
 | 11 · Time-series analysis | [Demo](notebooks/demos/08_time_series_demos.ipynb) | [Exercise](notebooks/exercises/10_time_series_assignments.ipynb) | [Solution](notebooks/exercises/solutions/10_time_series_solutions.ipynb) |
 
+<details>
+<summary>Section 5 · Find a PDF slide in the notebooks</summary>
+
+| PDF pages | Where to look |
+| --- | --- |
+| 60–61 | [Demo intro](notebooks/demos/02_Regression_Demos.ipynb): the title card is skipped; the intro gives the lesson goals. |
+| 62–67 | [The linear regression model](notebooks/demos/02_Regression_Demos.ipynb#1.-The-linear-regression-model): diamond plot, equation, and the three least-squares comparisons. |
+| 68–73 | [Regression in statsmodels](notebooks/demos/02_Regression_Demos.ipynb#2.-Regression-in-statsmodels), then interpreting the coefficients and making predictions. |
+| 74–80 | [Evaluating the fit](notebooks/demos/02_Regression_Demos.ipynb#5.-Evaluating-the-fit): R², the four F-test steps, and coefficient t-tests. |
+| 81–82 | [Residual plots](notebooks/demos/02_Regression_Demos.ipynb#6.-Residual-plots): toy example and diamond plot. |
+| 83–84 | [Insurance case study](notebooks/demos/02_Simple_Regression_Case_Study.ipynb) and [computer-price assignment](notebooks/exercises/02_simple_regression_assignments.ipynb). |
+| 85 | [Key takeaways](notebooks/demos/02_Regression_Demos.ipynb#Key-takeaways-and-practice). |
+
+</details>
+
 ## Projects
 
 | Project | When to start | Solution |
