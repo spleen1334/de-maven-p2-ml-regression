@@ -1,12 +1,13 @@
-# Regression foundations
+# Illustrated regression lectures
 
-Start with these two short lessons before opening a notebook. The cropped
-course diagrams and charts are included and appear inline in Markdown Preview.
+Start with the Section 2 and 3 foundations, then read the Section 4 supplement
+alongside the EDA demo. The cropped course figures appear inline in Markdown Preview.
 
 | Course section | Lecture |
 | --- | --- |
 | 2 | [Intro to Data Science](02-intro-to-data-science.md) |
 | 3 | [Regression 101](03-regression-101.md) |
+| 4 | [Linear Relationships & Correlation](04-linear-relationships-and-correlation.md) |
 
 Practice starts in Section 4 with the [Pre-modeling Data Prep & EDA demo](../../notebooks/demos/01_EDA_Demos.ipynb).
 See the [course learning map](../../README.md) for the rest of the sequence.

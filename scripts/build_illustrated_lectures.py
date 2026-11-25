@@ -19,6 +19,7 @@ OUTPUT = ROOT / "artifacts" / "illustrated-lectures"
 LESSONS = {
     "02-intro-to-data-science": "02 · Intro to Data Science",
     "03-regression-101": "03 · Regression 101",
+    "04-linear-relationships-and-correlation": "04 · Linear Relationships and Correlation",
 }
 # Each source has a page number and bounds (left, top, right, bottom) in PDF points.
 # Keep the relevant material, not the slide titles, navigation, or footers.
@@ -31,6 +32,8 @@ ILLUSTRATIONS = {
     "diamond-training": (36, (199, 201, 640, 395)),
     "regression-families": (38, (191, 171, 923, 420)),
     "modeling-workflow": (39, (198, 246, 917, 494)),
+    "linear-relationships": (48, (190, 195, 930, 450)),
+    "correlation-strength": (49, (190, 195, 930, 490)),
 }
 # The labels and plot overlap other callouts vertically, so cropping alone
 # would either leave fragments or cut away relevant material.
