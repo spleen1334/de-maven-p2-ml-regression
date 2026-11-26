@@ -57,6 +57,8 @@ ILLUSTRATIONS = {
     "early-diamond-residuals": (82, (497, 262, 940, 480)),
     "early-regression-plane": (89, (204, 170, 946, 448)),
     "multiple-diamond-coefficients": (91, (199, 193, 910, 328)),
+    "multiple-variable-selection": (92, (203, 255, 830, 512)),
+    "multiple-adjusted-r-squared": (93, (203, 224, 904, 498)),
     "assumptions-normal-qq": (107, (206, 210, 741, 451)),
     "mid-log-target-residual-spread": (113, (210, 297, 854, 517)),
     "assumptions-outlier-influence": (114, (226, 205, 878, 418)),

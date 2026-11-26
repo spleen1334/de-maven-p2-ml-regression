@@ -11,7 +11,7 @@ import nbformat
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_NOTEBOOKS = 31
+EXPECTED_NOTEBOOKS = 33
 MARKDOWN = MarkdownIt("commonmark", {"html": True})
 HTML_TARGET = re.compile(r"""<(img|a)\b[^>]*?\s(src|href)\s*=\s*(["'])(.*?)\3""",
                           re.IGNORECASE | re.DOTALL)
