@@ -45,9 +45,9 @@
   project prompts free of solution details.
 - Reserve separate lectures for optional foundations or deeper explanations.
   A reader should not need to open a lecture or the original PDF to follow an
-  active notebook. In prose-only edits, preserve executable cells, their order,
-  and saved outputs. Explain meaningful differences without changing what data
-  is used for fitting, tuning, refitting, or final scoring.
+  active notebook. In prose-only edits, preserve executable cells and their
+  order. Explain meaningful differences without changing what data is used for
+  fitting, tuning, refitting, or final scoring.
 - When adding a slide crop, include alt text and attribute the course and PDF
   page. Register the crop with [`scripts/build_illustrated_lectures.py`](scripts/build_illustrated_lectures.py)
   so it can be regenerated. Notes should display without the local course PDF;
@@ -55,7 +55,13 @@
 
 ## Verify what changed
 
+- Before finishing any change to an active notebook, execute its runnable
+  cells in order from a fresh kernel and save the executed `.ipynb` back to the
+  repo, including execution counts and any generated outputs. A run saved
+  only to a temporary file does not count. Check that no runnable cell was
+  skipped. Keep intentional learner blanks and placeholders intact; do not
+  fill or execute them just to satisfy this rule. Report any other cell that
+  could not be run and why.
 - Run `make check` for notebook or course-link changes; it validates notebooks
-  without executing cells. If executable cells change, also run the affected
-  notebook or relevant cells. For slide crops, regenerate and visually inspect
+  without executing cells. For slide crops, regenerate and visually inspect
   them, following the [lecture figure instructions](docs/lectures/README.md#regenerating-the-figures-optional).
