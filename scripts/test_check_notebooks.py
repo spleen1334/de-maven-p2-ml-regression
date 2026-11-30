@@ -33,8 +33,12 @@ other("ignored.csv")
 
 <img src="figures/other.png">
 '''
-        self.assertEqual(list(checker.markdown_targets(source, images_only=True)),
-                         ["figures/Map%20Name.png", "figures/other.png"])
+        self.assertEqual(list(checker.markdown_references(source)), [
+            ("figures/Map%20Name.png", True),
+            ("../README.md#example", False),
+            ("https://example.org", False),
+            ("figures/other.png", True),
+        ])
         self.assertEqual(checker.local_path("figures/Map%20Name.png#example"),
                          Path("figures/Map Name.png"))
         self.assertIsNone(checker.local_path("#example"))
@@ -99,7 +103,7 @@ other("ignored.csv")
             with patch.object(checker, "ROOT", root), patch.object(checker, "EXPECTED_NOTEBOOKS", 1):
                 with redirect_stdout(StringIO()) as output:
                     self.assertFalse(checker.main())
-                self.assertIn("1 CSV references, 1 notebook image links, and 2 documentation links",
+                self.assertIn("1 CSV references, 1 notebook Markdown links, and 2 documentation links",
                               output.getvalue())
                 (root / "README.md").write_text("[Bad](docs/Guide.md)", encoding="utf-8")
                 raw = json.loads(notebook.read_text(encoding="utf-8"))
@@ -109,3 +113,19 @@ other("ignored.csv")
                     self.assertTrue(checker.main())
                 self.assertIn("invalid notebook", output.getvalue())
                 self.assertIn("incorrect case", output.getvalue())
+
+    def test_missing_notebook_link(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            demos = root / "notebooks" / "demos"
+            demos.mkdir(parents=True)
+            nbformat.write(nbformat.v4.new_notebook(cells=[
+                nbformat.v4.new_markdown_cell("[Next exercise](../exercises/missing.ipynb)"),
+            ]), demos / "demo.ipynb")
+            with (patch.object(checker, "ROOT", root),
+                  patch.object(checker, "EXPECTED_NOTEBOOKS", 1),
+                  redirect_stdout(StringIO()) as output):
+                self.assertTrue(checker.main())
+            self.assertIn("demo.ipynb: cell 1: notebook Markdown target "
+                          "'../exercises/missing.ipynb': missing path component",
+                          output.getvalue())

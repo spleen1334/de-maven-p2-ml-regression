@@ -79,12 +79,6 @@ def markdown_references(source):
                         yield target, pair == ("img", "src")
 
 
-def markdown_targets(source, images_only=False):
-    for target, is_image in markdown_references(source):
-        if is_image or not images_only:
-            yield target
-
-
 def active_files(root, pattern):
     return sorted(path for path in root.rglob(pattern)
                   if not any(part.startswith(".") or part in {"archive", "artifacts"}
@@ -94,7 +88,7 @@ def active_files(root, pattern):
 def main():
     notebooks = active_files(ROOT / "notebooks", "*.ipynb")
     errors = []
-    counts = {"CSV": 0, "notebook image": 0, "documentation": 0}
+    counts = {"CSV": 0, "notebook Markdown": 0, "documentation": 0}
     if len(notebooks) != EXPECTED_NOTEBOOKS:
         errors.append(f"expected {EXPECTED_NOTEBOOKS} active notebooks, found {len(notebooks)}")
 
@@ -127,9 +121,8 @@ def main():
                 check_targets(path, ((target, False) for target in csv_targets(source)),
                               f"{relative}: cell {index}", "CSV")
             elif cell["cell_type"] == "markdown":
-                check_targets(path, ((target, True) for target in
-                                     markdown_targets(source, images_only=True)),
-                              f"{relative}: cell {index}", "notebook image")
+                check_targets(path, markdown_references(source),
+                              f"{relative}: cell {index}", "notebook Markdown")
 
     for path in [ROOT / "README.md", *active_files(ROOT / "docs", "*.md")]:
         if path.is_file():
@@ -138,7 +131,7 @@ def main():
     for error in errors:
         print(f"ERROR: {error}")
     print(f"Checked {len(notebooks)} notebooks, {counts['CSV']} CSV references, "
-          f"{counts['notebook image']} notebook image links, and "
+          f"{counts['notebook Markdown']} notebook Markdown links, and "
           f"{counts['documentation']} documentation links; {len(errors)} errors.")
     return bool(errors)
 
