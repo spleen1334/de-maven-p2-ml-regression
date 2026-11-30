@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from tempfile import TemporaryDirectory
 from urllib.parse import quote, unquote, urlsplit
 
 from markdown_it import MarkdownIt
@@ -219,8 +220,14 @@ def main():
         raise SystemExit(f"No notebook or lecture references: {', '.join(sorted(missing))}.")
 
     FIGURES.mkdir(parents=True, exist_ok=True)
-    for name in sorted(figure_names):
-        render_figure(pdf, FIGURES, name)
+    names = sorted(figure_names)
+    with TemporaryDirectory(dir=FIGURES.parent) as directory:
+        staging = Path(directory)
+        for name in names:
+            render_figure(pdf, staging, name)
+        for name in names:
+            filename = f"{name}.png"
+            (staging / filename).replace(FIGURES / filename)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     entries = []
     for slug, title in LESSONS.items():
