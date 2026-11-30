@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts" / "smoke"
 SELECTED = (
     Path("notebooks/projects/07_regression_modelling_project_solutions.ipynb"),
+    Path("notebooks/projects/09_regularized_regression_project_solution.ipynb"),
     Path("notebooks/projects/11_time_series_project_solutions.ipynb"),
 )
 

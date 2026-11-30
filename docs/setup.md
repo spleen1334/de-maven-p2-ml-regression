@@ -15,7 +15,7 @@ notebook's containing folder, not the repository root.
 | Command | What it does |
 | --- | --- |
 | `make check` | Validates notebook structure and local file references without running lesson cells. |
-| `make smoke` | Runs the solved regression and time-series projects against bundled data and saves results under `artifacts/smoke/`. |
+| `make smoke` | Runs all three solved projects against bundled data and saves results under `artifacts/smoke/`. |
 
 The dependency versions preserve legacy lesson APIs, such as
 scikit-learn’s `mean_squared_error(..., squared=False)`. Keep the course

@@ -3,7 +3,7 @@ PYTHON := .venv/bin/python
 
 .PHONY: help setup notebook check smoke
 help:
-	@printf '%s\n' 'make setup    Create Python 3.11 environment with uv' 'make notebook Launch JupyterLab' 'make check    Validate notebooks and local links without executing cells' 'make smoke    Execute two solved projects into artifacts/smoke'
+	@printf '%s\n' 'make setup    Create Python 3.11 environment with uv' 'make notebook Launch JupyterLab' 'make check    Validate notebooks and local links without executing cells' 'make smoke    Execute all three solved projects into artifacts/smoke'
 
 setup:
 	uv venv --python 3.11 --allow-existing .venv
