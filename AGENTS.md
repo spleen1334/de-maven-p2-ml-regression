@@ -15,9 +15,10 @@
 
 - Use the PDF as the primary teaching source. Follow its lesson order where
   the notebook's run order permits, and use its worked examples and step-by-step
-  lists. Reuse useful slide graphs and diagrams; reproduce or lightly edit the
-  slide text in Markdown. Keep it short and understandable without opening the
-  PDF.
+  lists. Include each useful slide graph or diagram where it teaches a distinct
+  point, including before/after views when comparing them is the lesson. Reproduce
+  or lightly edit the slide text in Markdown. Keep it short and understandable
+  without opening the PDF.
 - Briefly explain existing code or saved results when needed to follow the
   notebook; this does not require Oracle's approval. Distinguish slide examples
   from what the notebook actually runs. New teaching material beyond the PDF

@@ -63,7 +63,13 @@ ILLUSTRATIONS = {
     "assumptions-normal-qq": (107, (206, 210, 741, 451)),
     "mid-log-target-residual-spread": (113, (210, 297, 854, 517)),
     "assumptions-outlier-influence": (114, (226, 205, 878, 418)),
+    "assumptions-recap": (117, (35, 86, 939, 513)),
+    "validation-random-split": (126, (201, 230, 872, 505)),
+    "validation-model-fit-training": (130, (201, 225, 901, 455)),
+    "validation-model-fit": (131, (201, 225, 901, 474)),
+    "validation-bias-variance": (132, (377, 241, 728, 468)),
     "validation-split": (133, (197, 218, 920, 506)),
+    "validation-tuning-comparison": (135, (213, 230, 902, 473)),
     "model-refit": (137, (197, 250, 913, 500)),
     "validation-folds": (139, (202, 207, 882, 512)),
     "feature-polynomial-fit": (149, (201, 254, 895, 502)),
@@ -83,6 +89,7 @@ CALLOUT_MASKS = {
     "cleaning": ((674, 395, 788, 412), (674, 449, 788, 510)),
     "diamond-fit": ((568, 252, 582, 296), (498, 404, 582, 457)),
     "assumptions-normal-qq": ((565, 348, 741, 451),),
+    "validation-random-split": ((650, 340, 872, 475),),
 }
 FIGURE_PATH = re.compile(r"figures/([a-z-]+)\.png")
 MARKDOWN = MarkdownIt("commonmark").enable("table")
