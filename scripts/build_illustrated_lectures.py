@@ -75,6 +75,19 @@ ILLUSTRATIONS = {
     "feature-polynomial-fit": (149, (201, 254, 895, 502)),
     "mid-interaction-slopes": (152, (205, 248, 908, 514)),
     "mid-categorical-binning": (160, (247, 265, 771, 473)),
+    "feature-before-after": (146, (202, 260, 918, 400)),
+    "feature-techniques": (147, (207, 183, 918, 405)),
+    "feature-polynomial-linear": (148, (200, 255, 892, 505)),
+    "feature-combining-correlations": (150, (199, 333, 915, 496)),
+    "feature-combining-scores": (151, (201, 233, 491, 496)),
+    "feature-binary-encoding": (154, (201, 211, 865, 505)),
+    "feature-binary-effect": (155, (200, 214, 872, 500)),
+    "feature-dummies-full": (156, (202, 271, 912, 471)),
+    "feature-dummies-reference": (157, (195, 221, 873, 369)),
+    "feature-dummies-coefficients": (158, (200, 225, 902, 511)),
+    "feature-categorical-groups": (159, (200, 248, 926, 526)),
+    "feature-numeric-cut": (161, (200, 216, 879, 505)),
+    "feature-numeric-steps": (162, (200, 228, 894, 505)),
     "ridge-coefficient-paths": (179, (613, 222, 914, 447)),
     "lasso-tuning-paths": (183, (200, 158, 914, 505)),
     "rental-project-penalty-comparison": (191, (50, 152, 925, 486)),
@@ -90,6 +103,7 @@ CALLOUT_MASKS = {
     "diamond-fit": ((568, 252, 582, 296), (498, 404, 582, 457)),
     "assumptions-normal-qq": ((565, 348, 741, 451),),
     "validation-random-split": ((650, 340, 872, 475),),
+    "feature-binary-effect": ((209, 410, 510, 458),),
 }
 FIGURE_PATH = re.compile(r"figures/([a-z-]+)\.png")
 MARKDOWN = MarkdownIt("commonmark").enable("table")
