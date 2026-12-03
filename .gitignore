@@ -1,5 +1,6 @@
 /.venv/
 /.vscode/
+/.virtual_documents/
 /.env
 /.env.*
 !/.env.example

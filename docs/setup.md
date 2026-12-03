@@ -12,6 +12,16 @@ make notebook
 environment's Python kernel. Notebook data paths are relative to the
 notebook's containing folder, not the repository root.
 
+`make notebook` enables suggestions as you type using the project's
+[JupyterLab defaults](../config/jupyterlab/overrides.json). **Tab** still requests
+suggestions on demand. If you previously set a conflicting value in JupyterLab's
+Settings Editor, your personal setting takes precedence.
+
+`make setup` also installs [JupyterLab LSP](https://jupyterlab-lsp.readthedocs.io/en/latest/)
+and Python LSP Server in `.venv` for hover help, go-to-definition, and basic
+diagnostics. If JupyterLab is already running, save your work and stop the old
+server before relaunching with `make notebook`.
+
 | Command | What it does |
 | --- | --- |
 | `make check` | Validates notebook structure and local file references without running lesson cells. |
