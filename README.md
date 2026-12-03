@@ -31,8 +31,8 @@ example, Section 4 starts with `01_EDA_Demos.ipynb`.
 | 7 · Model assumptions | [Demo](notebooks/demos/04_Assumptions_Demos.ipynb) | [Exercise](notebooks/exercises/04_assumptions_assignments.ipynb) | [Solution](notebooks/exercises/solutions/04_assumptions_solution.ipynb) |
 | 8 · Model testing and validation | [Demo](notebooks/demos/05_Validating_Testing_Demos.ipynb) (PDF pp. 120–143) | [Exercise](notebooks/exercises/05_data_splitting_assignment.ipynb) | [Solution](notebooks/exercises/solutions/05_data_splitting_solution.ipynb) |
 | 9 · Feature engineering | [Demo](notebooks/demos/06_feature_engineering_demos.ipynb) (PDF pp. 144–164) | [Exercise](notebooks/exercises/06_feature_engineering_assignment.ipynb) | [Solution](notebooks/exercises/solutions/06_feature_engineering_solutions.ipynb) |
-| 10 · Regularized regression | [Demo](notebooks/demos/07_regularized_regression_demos.ipynb) | [Exercise](notebooks/exercises/08_regularization_assignments.ipynb) | [Solution](notebooks/exercises/solutions/08_regularization_solutions.ipynb) |
-| 11 · Time-series analysis | [Demo](notebooks/demos/08_time_series_demos.ipynb) | [Exercise](notebooks/exercises/10_time_series_assignments.ipynb) | [Solution](notebooks/exercises/solutions/10_time_series_solutions.ipynb) |
+| 10 · Regularized regression | [Demo](notebooks/demos/07_regularized_regression_demos.ipynb) (PDF pp. 168–192) | [Exercise](notebooks/exercises/08_regularization_assignments.ipynb) | [Solution](notebooks/exercises/solutions/08_regularization_solutions.ipynb) |
+| 11 · Time-series analysis | [Demo](notebooks/demos/08_time_series_demos.ipynb) (PDF pp. 196–231) | [Exercise](notebooks/exercises/10_time_series_assignments.ipynb) | [Solution](notebooks/exercises/solutions/10_time_series_solutions.ipynb) |
 
 <details>
 <summary>Section 5 · Find a PDF slide in the notebooks</summary>
@@ -46,6 +46,46 @@ example, Section 4 starts with `01_EDA_Demos.ipynb`.
 | 81–82 | [Residual plots](notebooks/demos/02_Regression_Demos.ipynb#6.-Residual-plots): toy example and diamond plot. |
 | 83–84 | [Insurance case study](notebooks/demos/02_Simple_Regression_Case_Study.ipynb) and [computer-price assignment](notebooks/exercises/02_simple_regression_assignments.ipynb). |
 | 85 | [Key takeaways](notebooks/demos/02_Regression_Demos.ipynb#Key-takeaways-and-practice). |
+
+</details>
+
+<details>
+<summary>Section 10 · Find a regularized regression slide in the demo</summary>
+
+This is Udemy Section 11. The slides use diamond prices for the worked examples;
+the demo runs on insurance charges. The page numbers below refer to the PDF,
+not the video order.
+
+| PDF pages | Where to look |
+| --- | --- |
+| 168–172, 174–176 | [Demo](notebooks/demos/07_regularized_regression_demos.ipynb), **What is regularized regression?** and **Standardize before fitting**: OLS vs. regularization, the fitting workflow, and the before/after carat example. |
+| 173, 177–180 | **Ridge regression (L2)**: squared-coefficient objective, initial fit, scores versus alpha, and the slide’s coefficient paths. **Ridge cross-validation** uses a pipeline grid search instead of `RidgeCV`. |
+| 182–184 | **Lasso regression (L1)**: absolute-value objective, diamond score and coefficient plots, and an insurance coefficient fit. **Lasso cross-validation** contrasts the diamond `LassoCV` result with the insurance grid search. |
+| 186–189 | **Elastic Net regression (L1 and L2)**: combined objective, `l1_ratio`, and both diamond plots; runnable code sweeps the mix at fixed alpha only. **Elastic Net cross-validation** contrasts the diamond `ElasticNetCV` result with the insurance grid search. |
+| 181, 185, 190 | [Computer-price exercises](notebooks/exercises/08_regularization_assignments.ipynb). |
+| 191–192 | **Recap: Regularized Regression Models**: cost functions, penalties, and when to use each model; **Key takeaways and practice** reinforces scaling and tuning. |
+
+The [original insurance demo checkpoint](archive/notebook_checkpoints/demos/07_regularized_regression_demos-checkpoint.ipynb)
+is available for comparison. The active demo keeps the 200-value manual alpha
+grid but fits scaling within each cross-validation fold and uses the test rows
+only for the final comparison.
+
+</details>
+
+<details>
+<summary>Section 11 · Find a time-series slide in the demo</summary>
+
+This is Udemy Section 13. The numbers below are PDF pages, not video numbers.
+
+| PDF pages | Where to look |
+| --- | --- |
+| 196–200 | [Demo intro](notebooks/demos/08_time_series_demos.ipynb): choose the time unit and read a series as a line chart. |
+| 201–205 | **See the pattern before fitting a model**: the sales slides compare rolling windows and illustrate exponential smoothing. The runnable example smooths hourly Madrid temperatures with a rolling mean only. |
+| 207–210 | **Separate trend, seasonality, and the remainder**: compare additive and multiplicative patterns; the code fits only the additive model to monthly Los Angeles taco stand counts. |
+| 211–220 | **Autocorrelation**: the slides show weekly peaks and an hourly temperature cycle. The code plots the ACF of monthly changes in taco stand counts. |
+| 222–229 | **Fit a month-of-year baseline**, **Forecast the same months with Prophet**, and **Compare the forecasts**: the slides use hourly weather and trend-and-season OLS. The notebook compares month-of-year OLS (no trend term) and Prophet on the same four monthly means. |
+| 206, 221, 230 | [Time-series exercises](notebooks/exercises/10_time_series_assignments.ipynb). |
+| 231 | **Key takeaways and practice**. |
 
 </details>
 
