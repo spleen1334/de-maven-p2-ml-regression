@@ -98,6 +98,15 @@ ILLUSTRATIONS = {
     "late-decomposition-comparison": (210, (186, 213, 924, 516)),
     "time-series-autocorrelation": (220, (529, 281, 924, 492)),
     "time-series-split": (223, (231, 241, 880, 512)),
+    "time-series-granularity": (198, (195, 186, 922, 410)),
+    "time-series-moving-average": (201, (207, 207, 938, 438)),
+    "time-series-rolling-windows": (204, (205, 271, 468, 502)),
+    "time-series-exponential-smoothing": (205, (602, 269, 900, 495)),
+    "time-series-trend-and-season": (207, (240, 247, 841, 466)),
+    "time-series-decomposition-types": (209, (202, 215, 847, 511)),
+    "time-series-weekly-autocorrelation": (219, (228, 246, 834, 506)),
+    "time-series-hourly-design": (224, (596, 261, 913, 462)),
+    "time-series-hourly-forecasts": (229, (210, 110, 888, 477)),
     "electricity-project-first-week": (233, (423, 96, 798, 398)),
 }
 # The labels and plot overlap other callouts vertically, so cropping alone
