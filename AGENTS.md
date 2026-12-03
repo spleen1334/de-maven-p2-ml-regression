@@ -27,6 +27,25 @@
   in brief figure credits and the learning map rather than repeating them in
   the prose.
 
+## Make the lesson easy to follow
+
+- Put an **At a glance: key terms and techniques** Markdown cell immediately
+  after the opening goal in every active demo. Use a short, lesson-specific table
+  pairing what the reader will learn with plain-language definitions of the
+  terms they'll meet. Preview the notebook's actual work; label slide-only and
+  optional topics rather than implying the notebook runs them.
+- Introduce core concepts before setup details. Give major methods peer-level
+  headings and define them where readers first need them. Put definitions and
+  formulas in visible Markdown, not buried in asides. Use brief transitions
+  where the data, example, model, or purpose changes. Put optional detours
+  after the main takeaway when their dependencies allow.
+- Before reorganizing a lesson, review the headings, cell dependencies, saved
+  outputs, and corresponding course material. If reviewing multiple demos,
+  complete the read-only review before editing; note the most useful change
+  and any intentional differences for each demo. Prefer Markdown-only fixes.
+  Move executable cells only when the lesson needs it and after checking what
+  depends on them.
+
 ## Keep explanations and practice connected
 
 - Use the [Section 5 regression demo](notebooks/demos/02_Regression_Demos.ipynb)
@@ -49,6 +68,13 @@
   active notebook. In prose-only edits, preserve executable cells and their
   order. Explain meaningful differences without changing what data is used for
   fitting, tuning, refitting, or final scoring.
+- Label printed metrics and parameter values: name the metric or setting, the
+  split it applies to, and units where useful. Near the output, explain what
+  the result shows and what it doesn't. Verify reported numbers against the
+  saved run or slide rather than relying on an older explanation.
+- When the course has a useful recap, keep it as editable Markdown. Preserve
+  meaningful comparison columns and formulas; add guidance on when to use a
+  method only as a starting point, not a guarantee.
 - When adding a slide crop, include alt text and attribute the course and PDF
   page. Register the crop with [`scripts/build_illustrated_lectures.py`](scripts/build_illustrated_lectures.py)
   so it can be regenerated. Notes should display without the local course PDF;
@@ -66,3 +92,10 @@
 - Run `make check` for notebook or course-link changes; it validates notebooks
   without executing cells. For slide crops, regenerate and visually inspect
   them, following the [lecture figure instructions](docs/lectures/README.md#regenerating-the-figures-optional).
+- For formatting changes, check an HTML export when helpful: tables should keep
+  their intended rows and columns, and formulas should survive Markdown
+  parsing. Compare code sources before and after prose-only edits. Keep
+  generated editor files such as `.virtual_documents/` out of commits.
+- When asked to commit a batch, verify and commit one lesson at a time with its
+  required figures or other assets. Keep unrelated working-tree changes out of
+  those commits.
