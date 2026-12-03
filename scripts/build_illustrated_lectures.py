@@ -43,6 +43,8 @@ ILLUSTRATIONS = {
     "correlation-strength": (49, (190, 195, 930, 490)),
     "correlation-heatmap": (52, (212, 250, 535, 503)),
     "modeling-table": (58, (215, 232, 896, 450)),
+    "eda-diamond-price-by-cut": (53, (544, 224, 825, 411)),
+    "eda-diamond-carat-by-cut": (54, (502, 224, 791, 412)),
     "early-simple-regression": (62, (240, 273, 725, 510)),
     "early-linear-regression-model": (63, (207, 174, 953, 490)),
     "early-least-squares-mean": (65, (203, 220, 904, 514)),
