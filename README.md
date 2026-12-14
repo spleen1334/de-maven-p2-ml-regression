@@ -80,7 +80,7 @@ This is Udemy Section 13. The numbers below are PDF pages, not video numbers.
 | PDF pages | Where to look |
 | --- | --- |
 | 196–200 | [Demo intro](notebooks/demos/08_time_series_demos.ipynb): choose the time unit and read a series as a line chart. |
-| 201–205 | **See the pattern before fitting a model**: the sales slides compare rolling windows and illustrate exponential smoothing. The runnable example smooths hourly Madrid temperatures with a rolling mean only. |
+| 201–205 | **See the pattern before fitting a model**: the sales slides compare rolling windows and illustrate exponential smoothing. The runnable demo compares 3-, 6-, and 12-month rolling means of Madrid temperatures, applies a 720-observation rolling mean to the hourly readings, and compares exponential smoothing at alpha 0.1 and 0.4 on the monthly series. |
 | 207–210 | **Separate trend, seasonality, and the remainder**: compare additive and multiplicative patterns; the code fits only the additive model to monthly Los Angeles taco stand counts. |
 | 211–220 | **Autocorrelation**: the slides show weekly peaks and an hourly temperature cycle. The code plots the ACF of monthly changes in taco stand counts. |
 | 222–229 | **Fit a month-of-year baseline**, **Forecast the same months with Prophet**, and **Compare the forecasts**: the slides use hourly weather and trend-and-season OLS. The notebook compares month-of-year OLS (no trend term) and Prophet on the same four monthly means. |
