@@ -82,8 +82,8 @@ This is Udemy Section 13. The numbers below are PDF pages, not video numbers.
 | 196–200 | [Demo intro](notebooks/demos/08_time_series_demos.ipynb): choose the time unit and read a series as a line chart. |
 | 201–205 | **See the pattern before fitting a model**: the sales slides compare rolling windows and illustrate exponential smoothing. The runnable demo compares 3-, 6-, and 12-month rolling means of Madrid temperatures, applies a 720-observation rolling mean to the hourly readings, and compares exponential smoothing at alpha 0.1 and 0.4 on the monthly series. |
 | 207–210 | **Decomposition**: compare additive and multiplicative patterns; the additive demo compares a deliberately mismatched 6-month period with the annual 12-month period for Los Angeles taco stand counts. |
-| 211–220 | **Autocorrelation**: the slides show weekly peaks and an hourly temperature cycle. The code plots the ACF of monthly changes in taco stand counts. |
-| 222–229 | **Fit a month-of-year baseline**, **Forecast the same months with Prophet**, and **Compare the forecasts**: the slides use hourly weather and trend-and-season OLS. The notebook compares month-of-year OLS (no trend term) and Prophet on the same four monthly means. |
+| 211–220 | **How the ACF reveals a weekly cycle** steps through daily lags 0, 1, 3, and 7 (pp. 211, 212, 214, 218), then shows weekly peaks and the hourly temperature example (pp. 219–220). **Read autocorrelation after differencing** explains the effect of trend and plots the ACF of monthly changes in taco stand counts. |
+| 222–229 | **Forecast future temperatures from past data**: the slides use hourly weather and trend-and-season OLS. The notebook compares month-of-year OLS (no trend term) and Prophet on the same four monthly means. |
 | 206, 221, 230 | [Time-series exercises](notebooks/exercises/10_time_series_assignments.ipynb). |
 | 231 | **Key takeaways and practice**. |
 
